@@ -3,7 +3,6 @@
 @inject HttpClient HttpClient
 @inject NavigationManager NavigationManager
 
-
 <div class="main">
 
     @if (ordersWithStatus == null)
@@ -42,12 +41,11 @@
                         <p>
                             Total price:
                             <strong>
-                                £@item.Order.GetFormattedTotalPrice()
+                                @item.Order.GetFormattedTotalPrice()
                             </strong>
                         </p>
 
                     </div>
-
 
                     <div class="col">
 
@@ -57,7 +55,6 @@
                                 @item.StatusText
                             </strong>
                         </p>
-
 
                         <a href="myorders/@item.Order.OrderId"
                            class="btn btn-success">
@@ -74,12 +71,9 @@
 
 </div>
 
-
-
 @code {
 
     List<OrderWithStatus> ordersWithStatus = new();
-
 
     protected override async Task OnParametersSetAsync()
     {
