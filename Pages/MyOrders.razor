@@ -1,0 +1,91 @@
+@page "/myorders"
+
+@inject HttpClient HttpClient
+@inject NavigationManager NavigationManager
+
+
+<div class="main">
+
+    @if (ordersWithStatus == null)
+    {
+        <text>Loading...</text>
+    }
+    else if (!ordersWithStatus.Any())
+    {
+        <h2>No orders placed</h2>
+
+        <a class="btn btn-success" href="">
+            Order some pizza
+        </a>
+    }
+    else
+    {
+        <div class="list-group orders-list">
+
+            @foreach (var item in ordersWithStatus)
+            {
+                <div class="list-group-item">
+
+                    <div class="col">
+
+                        <h5>
+                            @item.Order.CreatedTime.ToLongDateString()
+                        </h5>
+
+                        <p>
+                            Items:
+                            <strong>
+                                @item.Order.Pizzas.Count()
+                            </strong>
+                        </p>
+
+                        <p>
+                            Total price:
+                            <strong>
+                                £@item.Order.GetFormattedTotalPrice()
+                            </strong>
+                        </p>
+
+                    </div>
+
+
+                    <div class="col">
+
+                        <p>
+                            Status:
+                            <strong>
+                                @item.StatusText
+                            </strong>
+                        </p>
+
+
+                        <a href="myorders/@item.Order.OrderId"
+                           class="btn btn-success">
+                            Track >
+                        </a>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>
+
+
+
+@code {
+
+    List<OrderWithStatus> ordersWithStatus = new();
+
+
+    protected override async Task OnParametersSetAsync()
+    {
+        ordersWithStatus =
+            await HttpClient.GetFromJsonAsync<List<OrderWithStatus>>
+            ($"{NavigationManager.BaseUri}orders");
+    }
+
+}

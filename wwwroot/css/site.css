@@ -1,24 +1,81 @@
 ﻿@import url('font/quicksand.css');
 
-body, html {
+html {
     height: 100%;
+    overflow-x: hidden;
 }
 
 body {
+    min-height: 100vh;
+    margin: 0;
     padding-top: 5rem;
+    display: flex;
     flex-direction: column;
     font-family: 'quicksand';
-    overflow-y: hidden;
+    overflow-y: auto;
 }
+
 
 form {
     width: 100%;
 }
 
+
 .form-group.row > .col-form-label {
     text-align: right;
 }
 
+
+/* Navigation bar */
+.top-bar {
+    height: 5rem;
+    background-color: rgb(192,0,0);
+    background-image: linear-gradient(
+        rgba(0,0,0,0.3) 0%,
+        rgba(0,0,0,0.25) 25%,
+        rgba(0,0,0,0) 70%
+    );
+
+    display: flex;
+    align-items: stretch;
+    color: white;
+
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+
+    padding: 0 3rem;
+
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+
+    z-index: 1030;
+}
+
+
+/* Main page container */
+.content {
+    display: flex;
+    flex: 1;
+    min-height: calc(100vh - 5rem);
+    background-color: white;
+    z-index: 1;
+}
+
+
+/* Pizza area */
+.main {
+    flex-grow: 1;
+    overflow-y: auto;
+    min-height: calc(100vh - 5rem);
+
+    background: linear-gradient(
+        rgba(0,0,0,0) 40%,
+        rgba(0,0,0,0.4) 80%
+    );
+
+    padding: 1.5rem !important;
+}
 .top-bar {
     height: 5rem;
     background-color: rgb(192,0,0);

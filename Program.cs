@@ -6,7 +6,7 @@ builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();
 builder.Services.AddHttpClient();
 builder.Services.AddSqlite<PizzaStoreContext>("Data Source=pizza.db");
-builder.Services.AddScoped<OrderState>();
+builder.Services.AddSingleton<OrderState>();
 
 var app = builder.Build();
 
